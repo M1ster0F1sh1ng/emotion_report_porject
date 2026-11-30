@@ -1,0 +1,40 @@
+networks : 
+  emotion_report_project_network:
+    driver: bridge
+
+services: 
+  e_mysql: 
+    container_name:
+      "emotion_report_project_mysql"
+    image:
+      mysql:8.0
+    ports : 
+      - "3307:3306"
+    restart: 
+      always
+    volumes: 
+      - "./mysql_project/mysql_data:/var/lib/mysql"
+      -
+        "./mysql_project/mysql_init:/docker-entrypoint-initdb.d"
+    networks:
+      - emotion_report_project_network
+    env_file:
+      - "./mysql_project/mysql.env"
+    environment:
+      - MYSQL_DATABASE=emotion_report_project
+#  frontend : 
+#    container_name : "frontend"
+#    build : ./frontend
+
+  backend:
+    container_name: 
+      "emotion_project_backend"
+    build: 
+      ./backend
+    ports: 
+      - "8500:8500"
+    restart: 
+      unless-stopped
+    networks:
+      - 
+        emotion_report_project_network
