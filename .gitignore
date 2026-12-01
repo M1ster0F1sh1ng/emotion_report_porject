@@ -1,3 +1,4 @@
-./backend/
-./mysql_project/mysql.env
-./mysql_project/mysql_data/
+backend/
+mysql_project/mysql_data/
+mysql_project/mysql.env
+
