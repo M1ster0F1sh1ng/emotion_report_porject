@@ -1,1 +1,2 @@
 后端地址可见:git@github.com:M1ster0F1sh1ng/emotion_report_backend_project.git
+所有密码都将设置为123456,并且在启动时,务必将所有temp后缀删除,如有可能请修改密码.

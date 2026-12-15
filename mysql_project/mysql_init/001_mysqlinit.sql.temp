@@ -11,7 +11,7 @@
  Target Server Version : 80046 (8.0.46)
  File Encoding         : 65001
 
- Date: 30/11/2026 14:09:01
+ Date: 14/12/2026 19:06:56
 */
 
 SET NAMES utf8mb4;
@@ -35,7 +35,7 @@ CREATE TABLE `EMOTION_EVENT`  (
   INDEX `type_from`(`type` ASC) USING BTREE,
   CONSTRAINT `id_from` FOREIGN KEY (`user_id`) REFERENCES `USER` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `type_from` FOREIGN KEY (`type`) REFERENCES `EVENT_TAG_TABLE` (`type`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of EMOTION_EVENT
@@ -48,9 +48,9 @@ DROP TABLE IF EXISTS `EVENT_TAG_TABLE`;
 CREATE TABLE `EVENT_TAG_TABLE`  (
   `type` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `type_name` varchar(127) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  PRIMARY KEY (`type`, `type_name`) USING BTREE,
+  PRIMARY KEY (`type`) USING BTREE,
   INDEX `type`(`type` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of EVENT_TAG_TABLE
@@ -65,11 +65,11 @@ CREATE TABLE `USER`  (
   `user_name` varchar(31) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `psw` varchar(127) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of USER
 -- ----------------------------
-INSERT INTO `USER` VALUES (1, 'r00way', '$2b$argon2id$v=19$m=65536,t=3,p=4$AIdLFcteYSBN8JLXgB3V5w$mnD9YUWzlK6jFkSe7bQPU/NcYPWNkvi0UAjpHjHMMlY');
+INSERT INTO `USER` VALUES (1, 'admin', '$argon2id$v=19$m=65536,t=3,p=4$kbcx0M/wLVgxyJ/nCfT9Lg$hnb2yq6kBv73DfnA5AIReA0hK2/qTRIAPz682xm4IU4');
 
 SET FOREIGN_KEY_CHECKS = 1;
